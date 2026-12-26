@@ -1,0 +1,23 @@
+<%- include("partials/header.ejs") %>
+    <h1>Blog App</h1>
+    <form action="/create" method="POST">
+        <input type="text" name="title" placeholder="Title of your post">
+        <textarea name="content" rows="4" cols="50" placeholder="Write your post here..."></textarea>
+        <button type="submit">Submit</button>
+    </form>
+
+    <div class="posts-list">
+        <% posts.forEach((post)=> { %>
+            <article class="post-card">
+                <h2><%= post.title %></h2>
+                <p><%= post.content %></p>
+                <div class="post-actions">
+                    <a href="/edit/<%= post.id %>" class="btn-edit">Edit</a>
+                    <form action="/delete/<%= post.id %>" method="POST" class="delete-form">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                </div>
+            </article>
+            <% }) %>
+    </div>
+    <%- include("partials/footer.ejs") %>

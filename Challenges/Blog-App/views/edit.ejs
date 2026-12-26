@@ -1,0 +1,7 @@
+<%- include("partials/header.ejs") %>
+    <form action="/edit/<%= post.id %>" method="POST">
+        <input type="text" name="title" placeholder="Title of your post" value="<%= post.title %>" required>
+        <textarea name="content" rows="4" cols="50" placeholder="Write your post here..." required><%= post.content %></textarea>
+        <button type="submit">Submit</button>
+    </form>
+<%- include("partials/footer.ejs") %>
